@@ -69,10 +69,10 @@
       </section>
       
 <section class="desc markdown">
-  <p>When enabled and bearing is not present in a GPX track point, it is calculated from the
-coordinates of adjacent track points. When disabled, the bearing remains unset (null).
-Note: Even when disabled, the last known bearing is preserved for stationary points
-to avoid null-bearing glitches in the map matcher.</p>
+  <p>When enabled and bearing is not present in a GPX track point, <a href="../../navigation/LocationSimulator-class.html">LocationSimulator</a> calculates
+it from adjacent track points. When disabled, the bearing remains unset
+(<code>null</code>). The last known bearing is preserved for stationary points to avoid
+null-bearing glitches in the map matcher.</p>
 </section>
 
       
@@ -112,7 +112,7 @@ to avoid null-bearing glitches in the map matcher.</p>
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

@@ -122,7 +122,8 @@ bool operator ==(Object other) {
       schoolZoneWarningOptions == _other.schoolZoneWarningOptions &amp;&amp;
       borderCrossingWarningOptions == _other.borderCrossingWarningOptions &amp;&amp;
       trafficMergeWarningOptions == _other.trafficMergeWarningOptions &amp;&amp;
-      laneDecreaseWarningOptions == _other.laneDecreaseWarningOptions;
+      laneDecreaseWarningOptions == _other.laneDecreaseWarningOptions &amp;&amp;
+      DeepCollectionEquality().equals(reportAllDetectedWarnings, _other.reportAllDetectedWarnings);
 }</code></pre>
 </section>
 
@@ -157,7 +158,7 @@ bool operator ==(Object other) {
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

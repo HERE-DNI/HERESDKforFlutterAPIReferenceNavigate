@@ -74,31 +74,13 @@
     </section>
 
     
-<section class="desc markdown">
-  <p>Creates a new instance.</p>
-<ul>
-<li><code>safetyCameraWarningOptions</code> Safety camera warning options. Set the options in order to enable them.</li>
-<li><code>truckRestrictionsWarningOptions</code> Truck restrictions warning options.</li>
-<li><code>roadSignWarningOptions</code> A struct that provides road sign warning options.
-Set the options for filtering of road sign notifications.</li>
-<li><code>realisticViewWarningOptions</code> Realistic view warning options.
-Set the options for filtering the realistic view notifications and
-setting the realistic view notification distances based on the road type.</li>
-<li><code>schoolZoneWarningOptions</code> School zone warning options.
-Set the options for configuring of school zone notifications.</li>
-<li><code>borderCrossingWarningOptions</code> Border crossing warning options.</li>
-<li><code>trafficMergeWarningOptions</code> A struct that provides traffic merge warning options.
-Set the options for filtering the traffic merge notifications.</li>
-<li><code>laneDecreaseWarningOptions</code> A struct that provides lane decrease warning options.
-Set the options for filtering the lane decrease notifications.</li>
-</ul>
-</section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">WarningOptions(this.safetyCameraWarningOptions, this.truckRestrictionsWarningOptions, this.roadSignWarningOptions, this.realisticViewWarningOptions, this.schoolZoneWarningOptions, this.borderCrossingWarningOptions, this.trafficMergeWarningOptions, this.laneDecreaseWarningOptions);</code></pre>
+  <pre class="language-dart"><code class="language-dart">WarningOptions(SafetyCameraWarningOptions safetyCameraWarningOptions, TruckRestrictionsWarningOptions truckRestrictionsWarningOptions, RoadSignWarningOptions roadSignWarningOptions, RealisticViewWarningOptions realisticViewWarningOptions, SchoolZoneWarningOptions schoolZoneWarningOptions, BorderCrossingWarningOptions borderCrossingWarningOptions, TrafficMergeWarningOptions trafficMergeWarningOptions, LaneDecreaseWarningOptions laneDecreaseWarningOptions)
+  : safetyCameraWarningOptions = safetyCameraWarningOptions, truckRestrictionsWarningOptions = truckRestrictionsWarningOptions, roadSignWarningOptions = roadSignWarningOptions, realisticViewWarningOptions = realisticViewWarningOptions, schoolZoneWarningOptions = schoolZoneWarningOptions, borderCrossingWarningOptions = borderCrossingWarningOptions, trafficMergeWarningOptions = trafficMergeWarningOptions, laneDecreaseWarningOptions = laneDecreaseWarningOptions, reportAllDetectedWarnings = {};</code></pre>
 </section>
 
 
@@ -132,7 +114,7 @@ Set the options for filtering the lane decrease notifications.</li>
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

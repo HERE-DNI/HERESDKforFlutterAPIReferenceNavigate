@@ -62,7 +62,7 @@
 
     
 <section class="desc markdown">
-  <p>Options to specify how the location simulator will behave.</p>
+  <p>Configures <a href="../navigation/LocationSimulator-class.html">LocationSimulator</a> playback.</p>
 </section>
 
 
@@ -93,10 +93,10 @@
 
 </dt>
 <dd>
-  When enabled and bearing is not present in a GPX track point, it is calculated from the
-coordinates of adjacent track points. When disabled, the bearing remains unset (null).
-Note: Even when disabled, the last known bearing is preserved for stationary points
-to avoid null-bearing glitches in the map matcher.
+  When enabled and bearing is not present in a GPX track point, <a href="../navigation/LocationSimulator-class.html">LocationSimulator</a> calculates
+it from adjacent track points. When disabled, the bearing remains unset
+(<code>null</code>). The last known bearing is preserved for stationary points to avoid
+null-bearing glitches in the map matcher.
   <div class="features"><span class="feature">getter/setter pair</span></div>
 
 </dd>
@@ -120,8 +120,7 @@ to avoid null-bearing glitches in the map matcher.
 
 </dt>
 <dd>
-  Interval between notifications.
-Defaults to 1 second.
+  Sets the interval between route location updates. Defaults to 1 second.
   <div class="features"><span class="feature">getter/setter pair</span></div>
 
 </dd>
@@ -145,14 +144,11 @@ Defaults to 1 second.
 
 </dt>
 <dd>
-  A factor to scale the speed.
-Useful to speed up (or down) the simulation.
-By default, the speed factor is 1.0, which is equal to the speed that one normally drives along
-each route segment without taking into account any traffic-related constraints.
-The default speed may vary based on the road geometry, road condition and other statistical
-data.
-Values above 1.0 will increase the speed, values below 1.0 will reduce the speed.
-For example, a value of 2.0 will double the speed.
+  Scales playback speed. Defaults to 1.0; 2.0 doubles the speed and 0.5 halves it.
+For routes, 1.0 uses each span's base speed without accounting for traffic. Base speeds
+depend on road geometry, road conditions, and statistical data.
+Must be finite and greater than 0; otherwise, <a href="../navigation/LocationSimulator-class.html">LocationSimulator</a> instantiation fails.
+To change this value during playback, call <a href="../navigation/LocationSimulator/setOptions.html">LocationSimulator.setOptions</a>.
   <div class="features"><span class="feature">getter/setter pair</span></div>
 
 </dd>
@@ -164,8 +160,10 @@ For example, a value of 2.0 will double the speed.
 
 </dt>
 <dd>
-  When enabled, the default speed from <a href="../navigation/GPXOptions-class.html">GPXOptions</a> is used for GPX track
-points that do not contain a speed value. When disabled, the speed remains unset (null).
+  Fills missing <a href="../core/Location/speedInMetersPerSecond.html">Location.speedInMetersPerSecond</a> values during GPX playback
+with the track's default speed, configured via <a href="../navigation/GPXOptions/speedInMetersPerSecond.html">GPXOptions.speedInMetersPerSecond</a>.
+Defaults to false, leaving missing speeds unset (<code>null</code>). Existing speeds
+are unchanged. This option affects reported speed only, not playback timing.
   <div class="features"><span class="feature">getter/setter pair</span></div>
 
 </dd>
@@ -261,7 +259,7 @@ points that do not contain a speed value. When disabled, the speed remains unset
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

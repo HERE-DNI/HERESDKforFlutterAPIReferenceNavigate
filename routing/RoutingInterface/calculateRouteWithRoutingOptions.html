@@ -31,7 +31,7 @@
     <li><a href="../../index.html">here_sdk</a></li>
     <li><a href="../../routing/routing-library.html">routing.dart</a></li>
     <li><a href="../../routing/RoutingInterface-class.html">RoutingInterface</a></li>
-    <li class="self-crumb">calculateRouteWithRoutingOptions abstract method</li>
+    <li class="self-crumb"><span class="deprecated">calculateRouteWithRoutingOptions</span> abstract method</li>
   </ol>
   <div class="self-name">calculateRouteWithRoutingOptions</div>
   <form class="search navbar-right" role="search">
@@ -62,11 +62,16 @@
 
     <section class="multi-line-signature">
       
+  <div>
+    <ol class="annotation-list">
+        <li>@Deprecated(&quot;Will be removed in v4.31.0. Use `calculateRouteWithRoutingOptionsResult` instead.&quot;)</li>
+    </ol>
+  </div>
 
 <span class="returntype"><a href="../../core.threading/TaskHandle-class.html">TaskHandle</a></span>
-<span class="name ">calculateRouteWithRoutingOptions</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="calculateRouteWithRoutingOptions-param-waypoints"><span class="type-annotation">List<span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../routing/Waypoint-class.html">Waypoint</a></span>&gt;</span></span> <span class="parameter-name">waypoints</span>, </span></li>
+<span class="name deprecated">calculateRouteWithRoutingOptions</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="calculateRouteWithRoutingOptions-param-waypoints"><span class="type-annotation">List<span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../routing/Waypoint-class.html">Waypoint</a></span>&gt;</span></span> <span class="parameter-name">waypoints</span>, </span></li>
 <li><span class="parameter" id="calculateRouteWithRoutingOptions-param-options"><span class="type-annotation"><a href="../../routing/RoutingOptions-class.html">RoutingOptions</a></span> <span class="parameter-name">options</span>, </span></li>
-<li><span class="parameter" id="calculateRouteWithRoutingOptions-param-callback"><span class="type-annotation"><a href="../../routing/CalculateRouteCallback.html">CalculateRouteCallback</a></span> <span class="parameter-name">callback</span></span></li>
+<li><span class="parameter" id="calculateRouteWithRoutingOptions-param-callback"><span class="type-annotation"><a class="deprecated" href="../../routing/CalculateRouteCallback.html">CalculateRouteCallback</a></span> <span class="parameter-name">callback</span></span></li>
 </ol>)
 
       
@@ -89,7 +94,7 @@ contains less than two elements or when the first and the last waypoints are not
 <p><code>options</code> Options describing routing options.</p>
 </li>
 <li>
-<p><code>callback</code> Callback object that will be invoked after route calculation.
+<p><code>callback</code> Object that will be invoked after route calculation.
 It is always invoked on the main thread.</p>
 </li>
 </ul>
@@ -100,7 +105,9 @@ It is always invoked on the main thread.</p>
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">TaskHandle calculateRouteWithRoutingOptions(List&lt;Waypoint&gt; waypoints, RoutingOptions options, CalculateRouteCallback callback);</code></pre>
+  <pre class="language-dart"><code class="language-dart">@Deprecated(&quot;Will be removed in v4.31.0. Use `calculateRouteWithRoutingOptionsResult` instead.&quot;)
+
+TaskHandle calculateRouteWithRoutingOptions(List&lt;Waypoint&gt; waypoints, RoutingOptions options, CalculateRouteCallback callback);</code></pre>
 </section>
 
 
@@ -118,7 +125,7 @@ It is always invoked on the main thread.</p>
     <li><a href="../../index.html">here_sdk</a></li>
     <li><a href="../../routing/routing-library.html">routing</a></li>
     <li><a href="../../routing/RoutingInterface-class.html">RoutingInterface</a></li>
-    <li class="self-crumb">calculateRouteWithRoutingOptions abstract method</li>
+    <li class="self-crumb"><span class="deprecated">calculateRouteWithRoutingOptions</span> abstract method</li>
 </ol>
 
 
@@ -134,7 +141,7 @@ It is always invoked on the main thread.</p>
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

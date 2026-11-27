@@ -63,32 +63,30 @@
 
     
 <section class="desc markdown">
-  <p>Use the <code>LocationSimulator</code> to generate locations along a route or a GPX document.</p>
-<p>It notifies
-the registered object about the current location at a fixed interval. In order to customize
-the interval, see <a href="../navigation/LocationSimulatorOptions-class.html">LocationSimulatorOptions</a>.
-The locations are closely matched to the shape and proceeded from the start to the
-destination as found in the provided route or the GPX document.
-When providing a route, the <code>LocationSimulator</code> uses a base speed taken from each span
-found in the provided route object. This base speed can be multiplied upfront
-with a custom <code>speedFactor</code> for simulation purposes.
-Effectively, this means that traffic-related information is not considered
-to adjust the speed of the simulation.
-For the <code>GPXTrack</code>, a speed is either based on timestamps in the original file or provided by the user. The following data is read from a <code>GPXTrack</code> and inserted into the provided <code>Location</code> object: <code>latitude</code>, <code>longitude</code>, <code>altitude</code>, <code>time</code>, <code>bearingInDegrees</code>, <code>speedInMetersPerSecond</code>, <code>horizontalAccuracyInMeters</code>, <code>verticalAccuracyInMeters</code> and <code>locationTechnology</code>.
-If <code>bearingInDegrees</code> is not present in a GPX track point, it is deduced from the coordinates
-of adjacent track points. This behavior can be disabled via
-<a href="../navigation/LocationSimulatorOptions/calculateBearingWhenMissing.html">LocationSimulatorOptions.calculateBearingWhenMissing</a>.</p>
-<p>Note that simulation works offline and independent from any map data</p>
-<ul>
-<li>only the information found in the provided route or GPX document is considered.</li>
-<li>When initializing the <code>LocationSimulator</code> with a route, then interpolations take place between the vertices of the route's
-polyline. The distance between interpolated locations is a function of the current span's speed and the set notification interval.</li>
-<li>When initializing the <code>LocationSimulator</code> with a GPX file, the <code>LocationSimulator</code> does not apply
-any interpolation on the provided location data as this would shadow the recorded GPX data.</li>
-</ul>
-<p>Notifications will stop after the entire route has been traveled.</p>
-<p><strong>Note:</strong>
-Map-matched locations are only accessible from <a href="../navigation/RouteProgress-class.html">RouteProgress</a>.</p>
+  <p>Generates location updates along a <a href="../routing/Route-class.html">Route</a> or <a href="../navigation/GPXTrack-class.html">GPXTrack</a> for the registered
+<a href="../core/LocationListener-class.html">LocationListener</a>.</p>
+<p>Playback follows the route or track from start to destination.</p>
+<p>Route playback uses each span's base speed, scaled by <a href="../navigation/LocationSimulatorOptions/speedFactor.html">LocationSimulatorOptions.speedFactor</a>,
+without accounting for traffic. Locations are interpolated between the route's polyline vertices
+at <a href="../navigation/LocationSimulatorOptions/notificationInterval.html">LocationSimulatorOptions.notificationInterval</a>. You can change both options during playback
+with <a href="../navigation/LocationSimulator/setOptions.html">LocationSimulator.setOptions</a>.</p>
+<p>GPX playback uses the time difference between consecutive points with increasing timestamps.
+If either timestamp is missing or the timestamps do not increase, it calculates the delay from
+the distance between points and the current point's speed. If that speed is absent or not
+positive, it uses the track's default speed. GPX locations are not interpolated.
+To fill missing speeds in emitted locations with the track's default speed, enable
+<a href="../navigation/LocationSimulatorOptions/useDefaultSpeedWhenMissing.html">LocationSimulatorOptions.useDefaultSpeedWhenMissing</a>. This does not affect playback timing.</p>
+<p>The following data is read from a <a href="../navigation/GPXTrack-class.html">GPXTrack</a> and inserted into the provided <a href="../core/Location-class.html">Location</a>
+object: <a href="../core/Location/coordinates.html">Location.coordinates</a>, <a href="../core/GeoCoordinates/latitude.html">GeoCoordinates.latitude</a>,
+<a href="../core/GeoCoordinates/longitude.html">GeoCoordinates.longitude</a>, <a href="../core/GeoCoordinates/altitude.html">GeoCoordinates.altitude</a>, <a href="../core/Location/time.html">Location.time</a>,
+<a href="../core/Location/bearingInDegrees.html">Location.bearingInDegrees</a>, <a href="../core/Location/speedInMetersPerSecond.html">Location.speedInMetersPerSecond</a>,
+<a href="../core/Location/horizontalAccuracyInMeters.html">Location.horizontalAccuracyInMeters</a>, <a href="../core/Location/verticalAccuracyInMeters.html">Location.verticalAccuracyInMeters</a>,
+and <a href="../core/Location/locationTechnology.html">Location.locationTechnology</a>.
+To calculate missing bearings from adjacent GPX track points, enable
+<a href="../navigation/LocationSimulatorOptions/calculateBearingWhenMissing.html">LocationSimulatorOptions.calculateBearingWhenMissing</a>. This option is disabled by default.</p>
+<p>Simulation works offline using only the provided route or track data. It does not require map
+data. Notifications stop when playback reaches the end of the route or track.</p>
+<p>Offline availability: This property is available online and offline.</p>
 </section>
 
 
@@ -102,14 +100,14 @@ Map-matched locations are only accessible from <a href="../navigation/RouteProgr
           <span class="name"><a href="../navigation/LocationSimulator/LocationSimulator.withRoute.html">LocationSimulator.withRoute</a></span><span class="signature">(<span class="parameter" id="withRoute-param-route"><span class="type-annotation"><a href="../routing/Route-class.html">Route</a></span> <span class="parameter-name">route</span>, </span><span class="parameter" id="withRoute-param-options"><span class="type-annotation"><a href="../navigation/LocationSimulatorOptions-class.html">LocationSimulatorOptions</a></span> <span class="parameter-name">options</span></span>)</span>
         </dt>
         <dd>
-          Creates a new instance of this class.
+          Creates a simulator for a route.
             <div class="constructor-modifier features">factory</div>
         </dd>
         <dt id="LocationSimulator.withTrack" class="callable">
           <span class="name"><a href="../navigation/LocationSimulator/LocationSimulator.withTrack.html">LocationSimulator.withTrack</a></span><span class="signature">(<span class="parameter" id="withTrack-param-gpxTrack"><span class="type-annotation"><a href="../navigation/GPXTrack-class.html">GPXTrack</a></span> <span class="parameter-name">gpxTrack</span>, </span><span class="parameter" id="withTrack-param-options"><span class="type-annotation"><a href="../navigation/LocationSimulatorOptions-class.html">LocationSimulatorOptions</a></span> <span class="parameter-name">options</span></span>)</span>
         </dt>
         <dd>
-          Create a location simulator
+          Creates a simulator for a GPX track.
             <div class="constructor-modifier features">factory</div>
         </dd>
     </dl>
@@ -139,8 +137,8 @@ Map-matched locations are only accessible from <a href="../navigation/RouteProgr
 
 </dt>
 <dd>
-  The object that notifies on location updates.
-Gets a <code>LocationListener</code> that notifies on location updates.
+  The <a href="../core/LocationListener-class.html">LocationListener</a> that receives location updates.
+Gets the <a href="../core/LocationListener-class.html">LocationListener</a> that receives location updates.
   <div class="features"><span class="feature">getter/setter pair</span></div>
 
 </dd>
@@ -186,7 +184,7 @@ Gets a <code>LocationListener</code> that notifies on location updates.
 
 </dt>
 <dd>
-  Pauses sending notifications to the subscribers.
+  Pauses location updates until you call <a href="../navigation/LocationSimulator/resume.html">LocationSimulator.resume</a>.
   
 
 </dd>
@@ -199,7 +197,21 @@ Gets a <code>LocationListener</code> that notifies on location updates.
 
 </dt>
 <dd>
-  Resumes sending notifications to the subscribers.
+  Resumes paused location updates.
+  
+
+</dd>
+
+        <dt id="setOptions" class="callable">
+  <span class="name"><a href="../navigation/LocationSimulator/setOptions.html">setOptions</a></span><span class="signature">(<wbr><span class="parameter" id="setOptions-param-options"><span class="type-annotation"><a href="../navigation/LocationSimulatorOptions-class.html">LocationSimulatorOptions</a></span> <span class="parameter-name">options</span></span>)
+    <span class="returntype parameter">&#8594; void</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Updates <a href="../navigation/LocationSimulatorOptions/speedFactor.html">LocationSimulatorOptions.speedFactor</a> and
+<a href="../navigation/LocationSimulatorOptions/notificationInterval.html">LocationSimulatorOptions.notificationInterval</a>.
   
 
 </dd>
@@ -212,7 +224,7 @@ Gets a <code>LocationListener</code> that notifies on location updates.
 
 </dt>
 <dd>
-  Starts the location provider to send notifications to the subscribers.
+  Starts sending location updates.
   
 
 </dd>
@@ -225,7 +237,7 @@ Gets a <code>LocationListener</code> that notifies on location updates.
 
 </dt>
 <dd>
-  Stops the location provider from sending notifications to the subscribers.
+  Stops sending location updates.
   
 
 </dd>
@@ -300,7 +312,7 @@ Gets a <code>LocationListener</code> that notifies on location updates.
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

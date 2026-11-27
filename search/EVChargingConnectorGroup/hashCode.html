@@ -119,6 +119,7 @@ int get hashCode {
   result = 31 * result + connectorCount.hashCode;
   result = 31 * result + availableConnectorCount.hashCode;
   result = 31 * result + DeepCollectionEquality().hash(tariffIndexes);
+  result = 31 * result + reliability.hashCode;
   return result;
 }</code></pre>
 </section>
@@ -156,7 +157,7 @@ int get hashCode {
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

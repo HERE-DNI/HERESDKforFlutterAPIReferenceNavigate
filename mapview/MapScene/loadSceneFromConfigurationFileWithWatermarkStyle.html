@@ -79,6 +79,8 @@ formats.</p>
 <p>The style of the HERE watermark matching the map scheme is specified.
 Any previous map scene config will be replaced.</p>
 <p>When loading the same file again, consider to call <code>reloadScene()</code> instead.</p>
+<p>When multiple asynchronous <a href="../../mapview/MapScene/loadScene.html">MapScene.loadScene</a> requests get to be executed in the same frame, only the
+newest one will be applied and the others will get cancelled (completed with <a href="../../mapview/MapError.html">MapError.operationCancelled</a>).</p>
 <p>Map features enabled or disabled using <a href="../../mapview/MapScene/enableFeatures.html">MapScene.enableFeatures</a>
 and <a href="../../mapview/MapScene/disableFeatures.html">MapScene.disableFeatures</a> will be reset to defaults for the new
 scene configuration.</p>
@@ -136,7 +138,7 @@ the paths specified in the main configuration file.</p>
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

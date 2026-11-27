@@ -77,6 +77,8 @@
 <p>Any previous map scene config will be replaced. The loaded scene is cached and so any changes
 made to the scene files on disk might not get reflected on a successive call to this
 function. Instead the reloadScene API can handle such use-cases to force-update the scene.</p>
+<p>When multiple asynchronous <a href="../../mapview/MapScene/loadScene.html">MapScene.loadScene</a> requests get to be executed in the same frame, only the
+newest one will be applied and the others will get cancelled (completed with <a href="../../mapview/MapError.html">MapError.operationCancelled</a>).</p>
 <p>Map features enabled or disabled using <a href="../../mapview/MapScene/enableFeatures.html">MapScene.enableFeatures</a>
 and <a href="../../mapview/MapScene/disableFeatures.html">MapScene.disableFeatures</a> will be reset to defaults for the new
 scene configuration.</p>
@@ -129,7 +131,7 @@ scene configuration.</p>
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

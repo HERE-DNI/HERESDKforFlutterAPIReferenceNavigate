@@ -112,21 +112,6 @@ while bearing will be towards north.</p>
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
-        <dt id="cameraAnimationDuration" class="property">
-  <span class="name"><a href="../navigation/AreaCameraBehavior/cameraAnimationDuration.html">cameraAnimationDuration</a></span>
-  <span class="signature">&#8596; Duration</span>
-  
-
-</dt>
-<dd>
-  The duration of camera animation in milliseconds.
-If there is an animation, it lasts for this duration.
-Defaults to 500 milliseconds, or half a second.
-Gets the current animation duration in milliseconds.
-  <div class="features"><span class="feature">getter/setter pair</span></div>
-
-</dd>
-
         <dt id="cameraBearingInDegrees" class="property">
   <span class="name"><a href="../navigation/AreaCameraBehavior/cameraBearingInDegrees.html">cameraBearingInDegrees</a></span>
   <span class="signature">&#8596; double</span>
@@ -277,6 +262,44 @@ Gets the current principal point animation duration in milliseconds.
 
 </dd>
 
+        <dt id="transitionMaximumDuration" class="property">
+  <span class="name"><a href="../navigation/AreaCameraBehavior/transitionMaximumDuration.html">transitionMaximumDuration</a></span>
+  <span class="signature">&#8596; Duration?</span>
+  
+
+</dt>
+<dd>
+  The maximum duration of camera transitions in milliseconds.
+When set, transitions are animated: they are eased, and their duration grows
+with the on-screen distance (zoom change and move of the target coordinates) between
+<a href="../navigation/AreaCameraBehavior/transitionMinimumDuration.html">AreaCameraBehavior.transitionMinimumDuration</a> and this value. When <code>null</code>, transitions use
+<a href="../navigation/AreaCameraBehavior/transitionMinimumDuration.html">AreaCameraBehavior.transitionMinimumDuration</a> as a fixed duration. Defaults to <code>null</code>.
+Set <a href="../navigation/AreaCameraBehavior/transitionMinimumDuration.html">AreaCameraBehavior.transitionMinimumDuration</a> first: a value shorter than the current minimum is
+ignored. If the minimum is later raised above this value, transitions are still eased but
+use <a href="../navigation/AreaCameraBehavior/transitionMinimumDuration.html">AreaCameraBehavior.transitionMinimumDuration</a> as a fixed duration.
+Gets the maximum duration of camera transitions in milliseconds.
+  <div class="features"><span class="feature">getter/setter pair</span></div>
+
+</dd>
+
+        <dt id="transitionMinimumDuration" class="property">
+  <span class="name"><a href="../navigation/AreaCameraBehavior/transitionMinimumDuration.html">transitionMinimumDuration</a></span>
+  <span class="signature">&#8596; Duration</span>
+  
+
+</dt>
+<dd>
+  The minimum duration of camera transitions in milliseconds.
+Without <a href="../navigation/AreaCameraBehavior/transitionMaximumDuration.html">AreaCameraBehavior.transitionMaximumDuration</a>, transitions run linearly over exactly
+this duration, and a duration of 0 makes them instant. With <a href="../navigation/AreaCameraBehavior/transitionMaximumDuration.html">AreaCameraBehavior.transitionMaximumDuration</a>,
+the duration grows with the on-screen distance of the transition, from this value up to
+the maximum, and the transition is eased.
+Defaults to 500 milliseconds, or half a second.
+Gets the minimum duration of camera transitions in milliseconds.
+  <div class="features"><span class="feature">getter/setter pair</span></div>
+
+</dd>
+
         <dt id="viewRectangle" class="property inherited">
   <span class="name"><a href="../navigation/CameraBehavior/viewRectangle.html">viewRectangle</a></span>
   <span class="signature">&#8596; <a href="../core/Rectangle2D-class.html">Rectangle2D</a>?</span>
@@ -412,7 +435,7 @@ Gets the current view rectangle, if it's set.
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

@@ -167,21 +167,6 @@ Gets the dynamic animation speed.
 
 </dd>
 
-        <dt id="fixedAnimationDuration" class="property">
-  <span class="name"><a href="../navigation/TrackingCameraBehavior/fixedAnimationDuration.html">fixedAnimationDuration</a></span>
-  <span class="signature">&#8596; Duration</span>
-  
-
-</dt>
-<dd>
-  The duration of the fixed-duration fast animation in milliseconds.
-When <a href="../navigation/TrackingCameraBehavior/flagFixedDurationForNextAnimation.html">TrackingCameraBehavior.flagFixedDurationForNextAnimation</a> is called, the next animation is performed over this duration.
-Defaults to 500 milliseconds, or half a second.
-Gets the fixed-duration animation duration in milliseconds.
-  <div class="features"><span class="feature">getter/setter pair</span></div>
-
-</dd>
-
         <dt id="hashCode" class="property inherited">
   <span class="name"><a href="../navigation/CameraBehavior/hashCode.html">hashCode</a></span>
   <span class="signature">&#8594; int</span>
@@ -210,6 +195,26 @@ Gets the heading stabilization threshold in degrees.
 
 </dd>
 
+        <dt id="isLookAheadEnabled" class="property">
+  <span class="name"><a href="../navigation/TrackingCameraBehavior/isLookAheadEnabled.html">isLookAheadEnabled</a></span>
+  <span class="signature">&#8596; bool</span>
+  
+
+</dt>
+<dd>
+  Whether look-ahead is enabled.
+When <code>true</code>, <a href="../navigation/TrackingCameraBehavior/lookAheadOptions.html">TrackingCameraBehavior.lookAheadOptions</a> is set and route guidance is active, the
+camera bearing points from the vehicle toward the look-ahead point on the route instead of
+following the vehicle heading. The camera target stays at the vehicle position.
+While look-ahead is active, maneuver bearing overrides and heading stabilization are not
+applied. A bearing set via <a href="../navigation/TrackingCameraBehavior/bearingInDegrees.html">TrackingCameraBehavior.bearingInDegrees</a> still takes precedence.
+Without an active route the camera falls back to regular tracking.
+Defaults to <code>false</code>.
+Gets whether look-ahead is enabled.
+  <div class="features"><span class="feature">getter/setter pair</span></div>
+
+</dd>
+
         <dt id="isManeuverDetectionEnabled" class="property">
   <span class="name"><a href="../navigation/TrackingCameraBehavior/isManeuverDetectionEnabled.html">isManeuverDetectionEnabled</a></span>
   <span class="signature">&#8596; bool</span>
@@ -222,6 +227,22 @@ When <code>true</code>, the camera detects adjacent maneuvers and reacts accordi
 the <a href="../navigation/TrackingCameraBehaviorManeuverModeConfiguration-class.html">TrackingCameraBehaviorManeuverModeConfiguration</a> set via <a href="../navigation/TrackingCameraBehavior/setManeuverModeConfiguration.html">TrackingCameraBehavior.setManeuverModeConfiguration</a>.
 A valid <a href="../navigation/TrackingCameraBehaviorManeuverModeConfiguration-class.html">TrackingCameraBehaviorManeuverModeConfiguration</a> must be set for the camera to react. Defaults to <code>false</code>.
 Gets whether maneuver detection is enabled.
+  <div class="features"><span class="feature">getter/setter pair</span></div>
+
+</dd>
+
+        <dt id="lookAheadOptions" class="property">
+  <span class="name"><a href="../navigation/TrackingCameraBehavior/lookAheadOptions.html">lookAheadOptions</a></span>
+  <span class="signature">&#8596; <a href="../navigation/TrackingCameraBehaviorLookAheadOptions-class.html">TrackingCameraBehaviorLookAheadOptions</a>?</span>
+  
+
+</dt>
+<dd>
+  The look-ahead configuration.
+Defines how far ahead of the vehicle the look-ahead point is placed.
+Can be set independently of <a href="../navigation/TrackingCameraBehavior/isLookAheadEnabled.html">TrackingCameraBehavior.isLookAheadEnabled</a>. Look-ahead has no effect while this is
+<code>null</code>. Defaults to <code>null</code>.
+Gets the current look-ahead options.
   <div class="features"><span class="feature">getter/setter pair</span></div>
 
 </dd>
@@ -272,21 +293,6 @@ Gets the current principal point animation duration in milliseconds.
 
 </dd>
 
-        <dt id="recenterAnimationDuration" class="property">
-  <span class="name"><a href="../navigation/TrackingCameraBehavior/recenterAnimationDuration.html">recenterAnimationDuration</a></span>
-  <span class="signature">&#8596; Duration</span>
-  
-
-</dt>
-<dd>
-  The duration of recenter animation in milliseconds.
-When the camera recenter on the target, the transition is animated over this duration.
-Defaults to 500 milliseconds, or half a second.
-Gets the recenter animation duration in milliseconds.
-  <div class="features"><span class="feature">getter/setter pair</span></div>
-
-</dd>
-
         <dt id="runtimeType" class="property inherited">
   <span class="name"><a href="../navigation/CameraBehavior/runtimeType.html">runtimeType</a></span>
   <span class="signature">&#8594; Type</span>
@@ -327,6 +333,45 @@ is applied immediately.
 Defines the strategy used to compute the tilt angle based on scene heuristics.
 Defaults to a fixed tilt policy at tilt degrees 45.0.
 Gets the current tilt computation strategy.
+  <div class="features"><span class="feature">getter/setter pair</span></div>
+
+</dd>
+
+        <dt id="transitionMaximumDuration" class="property">
+  <span class="name"><a href="../navigation/TrackingCameraBehavior/transitionMaximumDuration.html">transitionMaximumDuration</a></span>
+  <span class="signature">&#8596; Duration?</span>
+  
+
+</dt>
+<dd>
+  The maximum duration of camera transitions in milliseconds.
+When set, transitions are animated: they are eased, and the recenter duration
+grows with the on-screen distance (zoom change and move of the target coordinates) between
+<a href="../navigation/TrackingCameraBehavior/transitionMinimumDuration.html">TrackingCameraBehavior.transitionMinimumDuration</a> and this value. When <code>null</code>, transitions use
+<a href="../navigation/TrackingCameraBehavior/transitionMinimumDuration.html">TrackingCameraBehavior.transitionMinimumDuration</a> as a fixed duration. Defaults to <code>null</code>.
+Set <a href="../navigation/TrackingCameraBehavior/transitionMinimumDuration.html">TrackingCameraBehavior.transitionMinimumDuration</a> first: a value shorter than the current minimum is
+ignored. If the minimum is later raised above this value, transitions are still eased but
+use <a href="../navigation/TrackingCameraBehavior/transitionMinimumDuration.html">TrackingCameraBehavior.transitionMinimumDuration</a> as a fixed duration.
+Gets the maximum duration of camera transitions in milliseconds.
+  <div class="features"><span class="feature">getter/setter pair</span></div>
+
+</dd>
+
+        <dt id="transitionMinimumDuration" class="property">
+  <span class="name"><a href="../navigation/TrackingCameraBehavior/transitionMinimumDuration.html">transitionMinimumDuration</a></span>
+  <span class="signature">&#8596; Duration</span>
+  
+
+</dt>
+<dd>
+  The minimum duration of camera transitions in milliseconds.
+Transitions are the recenter animations when the camera starts or resumes
+tracking. Without <a href="../navigation/TrackingCameraBehavior/transitionMaximumDuration.html">TrackingCameraBehavior.transitionMaximumDuration</a>, transitions run linearly over exactly this
+duration, and a duration of 0 makes them instant. With <a href="../navigation/TrackingCameraBehavior/transitionMaximumDuration.html">TrackingCameraBehavior.transitionMaximumDuration</a>, the
+duration grows with the on-screen distance of the transition, from this value up to the
+maximum, and the transition is eased.
+Defaults to 500 milliseconds, or half a second.
+Gets the minimum duration of camera transitions in milliseconds.
   <div class="features"><span class="feature">getter/setter pair</span></div>
 
 </dd>
@@ -414,7 +459,8 @@ Gets the zoom transition speed.
 
 </dt>
 <dd>
-  Enables fixed-duration animation mode for the next property change.
+  Animates the next property changes, such as tilt, bearing or zoom, over a fixed duration
+instead of their default speed-based animation.
   
 
 </dd>
@@ -585,7 +631,7 @@ Gets the zoom transition speed.
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

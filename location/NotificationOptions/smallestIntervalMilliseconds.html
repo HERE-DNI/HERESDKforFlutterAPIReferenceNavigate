@@ -69,17 +69,20 @@
       </section>
       
 <section class="desc markdown">
-  <p>Smallest allowed interval for position updates in milliseconds.  It is
-guaranteed that positions are not provided more often than this value.
-Smallest interval could be used for throttling position updates, e.g.
-when each position update triggers CPU intensive calculations in the
-client application. This value is used as a minimum update interval
-when requesting GNSS location updates from the operating system.
-When hdEnabled is set to <code>true</code> in SatellitePositioningOptions, the
-smallest_interval_milliseconds value has a limited range. The SDK will
-adjust the value to allow location updates with a frequency of 1Hz to
-10Hz (1000 ms to 100 ms, respectively).
-Default interval is 900 milliseconds.</p>
+  <p>Requested minimum interval between position updates, in milliseconds.
+This value can be used to limit the frequency of updates delivered to
+the application and is passed to the operating system when requesting
+GNSS location updates.</p>
+<p>The actual interval between updates may vary
+depending on the platform, device, operating system, and positioning
+conditions.
+It is not guaranteed to match the configured value.</p>
+<p>Minimum value: 100 ms.
+No SDK-defined maximum value.</p>
+<p>When <a href="../../location/SatellitePositioningOptions/hdEnabled.html">SatellitePositioningOptions.hdEnabled</a> is set to true, the SDK
+constrains <a href="../../location/NotificationOptions/smallestIntervalMilliseconds.html">NotificationOptions.smallestIntervalMilliseconds</a> to the
+range 100 ms to 1000 ms.</p>
+<p>Default value: 900 ms.</p>
 </section>
 
       
@@ -119,7 +122,7 @@ Default interval is 900 milliseconds.</p>
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

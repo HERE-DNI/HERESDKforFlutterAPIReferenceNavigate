@@ -76,7 +76,14 @@
           <span class="name"><a href="../navigation/RouteProgressColors/RouteProgressColors.html">RouteProgressColors</a></span><span class="signature">(<span class="parameter" id="-param-ahead"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">ahead</span>, </span><span class="parameter" id="-param-behind"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">behind</span>, </span><span class="parameter" id="-param-outlineAhead"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">outlineAhead</span>, </span><span class="parameter" id="-param-outlineBehind"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">outlineBehind</span></span>)</span>
         </dt>
         <dd>
-          
+          Creates a new instance. <a href="../navigation/RouteProgressColors/offRoad.html">RouteProgressColors.offRoad</a> is set to its default value
+and <a href="../navigation/RouteProgressColors/relativeSectionStyles.html">RouteProgressColors.relativeSectionStyles</a> is set to <code>null</code>.
+        </dd>
+        <dt id="RouteProgressColors.withOffRoad" class="callable">
+          <span class="name"><a href="../navigation/RouteProgressColors/RouteProgressColors.withOffRoad.html">RouteProgressColors.withOffRoad</a></span><span class="signature">(<span class="parameter" id="withOffRoad-param-ahead"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">ahead</span>, </span><span class="parameter" id="withOffRoad-param-behind"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">behind</span>, </span><span class="parameter" id="withOffRoad-param-offRoad"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">offRoad</span>, </span><span class="parameter" id="withOffRoad-param-outlineAhead"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">outlineAhead</span>, </span><span class="parameter" id="withOffRoad-param-outlineBehind"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">outlineBehind</span></span>)</span>
+        </dt>
+        <dd>
+          Creates a new instance with all colors specified. <a href="../navigation/RouteProgressColors/relativeSectionStyles.html">RouteProgressColors.relativeSectionStyles</a> is set to <code>null</code>.
         </dd>
     </dl>
   </section>
@@ -154,6 +161,22 @@
 </dt>
 <dd>
   Outline color of the route part that lies behind of the current location.
+  <div class="features"><span class="feature">getter/setter pair</span></div>
+
+</dd>
+
+        <dt id="relativeSectionStyles" class="property">
+  <span class="name"><a href="../navigation/RouteProgressColors/relativeSectionStyles.html">relativeSectionStyles</a></span>
+  <span class="signature">&#8596; Map<span class="signature">&lt;<wbr><span class="type-parameter">int</span>, <span class="type-parameter"><a href="../navigation/RouteSectionStyle-class.html">RouteSectionStyle</a></span>&gt;</span>?</span>
+  
+
+</dt>
+<dd>
+  Style overrides for individual route sections.
+Each override is identified by the section's index relative to the current section.
+Use index 0 for the current section, index 1 for the next section, etc.
+Only the styles for the specified sections are overriden. Otherwise the defaults are used.
+When null, no section-level overrides are applied.
   <div class="features"><span class="feature">getter/setter pair</span></div>
 
 </dd>
@@ -261,7 +284,7 @@
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

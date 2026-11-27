@@ -125,7 +125,8 @@ bool operator ==(Object other) {
       floorLevel == _other.floorLevel &amp;&amp;
       physicalReference == _other.physicalReference &amp;&amp;
       coordinates == _other.coordinates &amp;&amp;
-      DeepCollectionEquality().equals(paymentSupports, _other.paymentSupports);
+      DeepCollectionEquality().equals(paymentSupports, _other.paymentSupports) &amp;&amp;
+      reliability == _other.reliability;
 }</code></pre>
 </section>
 
@@ -160,7 +161,7 @@ bool operator ==(Object other) {
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

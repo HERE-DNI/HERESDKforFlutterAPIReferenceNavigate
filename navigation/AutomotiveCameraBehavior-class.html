@@ -68,8 +68,8 @@
 geographic regions.</p>
 <p>Can also be deactivated via <a href="../navigation/AutomotiveCameraBehavior/activeCameraType.html">AutomotiveCameraBehavior.activeCameraType</a> to release control to
 external code.</p>
-<p>Configuration including animation durations, zoom policies, maneuver rules, and per-mode
-tilt/bearing/principal-point profiles is provided via a JSON string and validated at
+<p>Configuration including animation durations, zoom policies, maneuver rules, look-ahead, and
+per-mode tilt/bearing/principal-point profiles is provided via a JSON string and validated at
 construction. The <a href="../navigation/AreaCameraBehavior-class.html">AreaCameraBehavior</a> anchor is taken from the
 <a href="../navigation/AutomotiveCameraBehaviorOrientationMode.html">AutomotiveCameraBehaviorOrientationMode.modeNorthUp</a> principal point in the configuration.</p>
 <p><strong>Note:</strong> This is a <strong>beta</strong> release of this feature and may contain bugs or exhibit unexpected behaviour. Related APIs are subject to change without a deprecation process.</p>
@@ -107,7 +107,8 @@ construction. The <a href="../navigation/AreaCameraBehavior-class.html">AreaCame
           <span class="name"><a href="../navigation/AutomotiveCameraBehavior/AutomotiveCameraBehavior.html">AutomotiveCameraBehavior</a></span><span class="signature">()</span>
         </dt>
         <dd>
-          Creates a new instance with default configuration.
+          Creates a new instance with the default configuration, optimized for
+<a href="../navigation/CameraBehaviorConfiguratorScreenOrientation.html">CameraBehaviorConfiguratorScreenOrientation.landscape</a>.
             <div class="constructor-modifier features">factory</div>
         </dd>
         <dt id="AutomotiveCameraBehavior.fromJson" class="callable">
@@ -137,7 +138,7 @@ Selects which child camera handles updates. Set to <a href="../navigation/Automo
 to release control to external code, <a href="../navigation/AutomotiveCameraBehaviorActiveCameraType.html">AutomotiveCameraBehaviorActiveCameraType.tracking</a> for the
 <a href="../navigation/TrackingCameraBehavior-class.html">TrackingCameraBehavior</a>, or <a href="../navigation/AutomotiveCameraBehaviorActiveCameraType.html">AutomotiveCameraBehaviorActiveCameraType.area</a> to use the most recent framing
 configured via <a href="../navigation/AutomotiveCameraBehavior/setAreaCameraBehaviorVisiblePoints.html">AutomotiveCameraBehavior.setAreaCameraBehaviorVisiblePoints</a> or <a href="../navigation/AutomotiveCameraBehavior/setAreaCameraBehaviorGeobox.html">AutomotiveCameraBehavior.setAreaCameraBehaviorGeobox</a>.
-Defaults to <a href="../navigation/AutomotiveCameraBehaviorActiveCameraType.html">AutomotiveCameraBehaviorActiveCameraType.none</a>.
+Defaults to <a href="../navigation/AutomotiveCameraBehaviorActiveCameraType.html">AutomotiveCameraBehaviorActiveCameraType.tracking</a>.
 Gets the active camera type.
   <div class="features"><span class="feature">getter/setter pair</span></div>
 
@@ -197,39 +198,6 @@ Gets the currently set camera transition mode.
 <dd class="inherited">
   The hash code for this object.
   <div class="features"><span class="feature">no setter</span><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="isLookAheadEnabled" class="property">
-  <span class="name"><a href="../navigation/AutomotiveCameraBehavior/isLookAheadEnabled.html">isLookAheadEnabled</a></span>
-  <span class="signature">&#8596; bool</span>
-  
-
-</dt>
-<dd>
-  If enabled, the <a href="../navigation/TrackingCameraBehavior-class.html">TrackingCameraBehavior</a> will use look-ahead mode.
-When <code>true</code> and guidance is active, the camera targets a point
-ahead on the route. Behavior is defined in the JSON configuration.
-Defaults to <code>false</code>.
-Returns <code>true</code> when look-ahead is enabled.
-  <div class="features"><span class="feature">getter/setter pair</span></div>
-
-</dd>
-
-        <dt id="isManeuverDetectionEnabled" class="property">
-  <span class="name"><a href="../navigation/AutomotiveCameraBehavior/isManeuverDetectionEnabled.html">isManeuverDetectionEnabled</a></span>
-  <span class="signature">&#8596; bool</span>
-  
-
-</dt>
-<dd>
-  If enabled, the <a href="../navigation/TrackingCameraBehavior-class.html">TrackingCameraBehavior</a> reacts to upcoming maneuvers.
-Reactions follow the rules defined in the JSON configuration. The initial
-value is taken from configuration. Changes apply immediately when
-<a href="../navigation/AutomotiveCameraBehaviorActiveCameraType.html">AutomotiveCameraBehaviorActiveCameraType.tracking</a>, otherwise the next time tracking is activated.
-Defaults to <code>false</code>, unless configured in JSON configuration.
-Returns true when maneuver detection is enabled.
-  <div class="features"><span class="feature">getter/setter pair</span></div>
 
 </dd>
 
@@ -443,7 +411,7 @@ its camera view.
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

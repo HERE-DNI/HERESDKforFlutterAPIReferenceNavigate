@@ -69,10 +69,10 @@
       </section>
       
 <section class="desc markdown">
-  <p>Interval between notifications.
-Defaults to 1 second.</p>
-<p>Values less than 1 ms are not acceptable and the interval is raised to this minimum in object constructors.</p>
-<p>Note: This value does not affect <code>LocationSimulator</code> when created with a <code>GPXTrack</code>.</p>
+  <p>Sets the interval between route location updates. Defaults to 1 second.</p>
+<p>Values below 1 ms are raised to 1 ms.
+To change this value during playback, call <a href="../../navigation/LocationSimulator/setOptions.html">LocationSimulator.setOptions</a>.</p>
+<p>Does not affect GPX playback, which uses the track's timing instead.</p>
 </section>
 
       
@@ -112,7 +112,7 @@ Defaults to 1 second.</p>
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

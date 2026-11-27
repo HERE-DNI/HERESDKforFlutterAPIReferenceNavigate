@@ -124,6 +124,7 @@ int get hashCode {
   result = 31 * result + physicalReference.hashCode;
   result = 31 * result + coordinates.hashCode;
   result = 31 * result + DeepCollectionEquality().hash(paymentSupports);
+  result = 31 * result + reliability.hashCode;
   return result;
 }</code></pre>
 </section>
@@ -161,7 +162,7 @@ int get hashCode {
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

@@ -121,6 +121,7 @@ int get hashCode {
   result = 31 * result + borderCrossingWarningOptions.hashCode;
   result = 31 * result + trafficMergeWarningOptions.hashCode;
   result = 31 * result + laneDecreaseWarningOptions.hashCode;
+  result = 31 * result + DeepCollectionEquality().hash(reportAllDetectedWarnings);
   return result;
 }</code></pre>
 </section>
@@ -158,7 +159,7 @@ int get hashCode {
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

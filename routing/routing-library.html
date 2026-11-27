@@ -137,6 +137,22 @@
   Parameters related to the electric vehicle's battery.
 </dd>
 
+          <dt id="CalculateRouteError">
+  <span class="name "><a href="../routing/CalculateRouteError-class.html">CalculateRouteError</a></span> 
+
+</dt>
+<dd>
+  Represents the error for a route calculation request.
+</dd>
+
+          <dt id="CalculateRouteResult">
+  <span class="name "><a href="../routing/CalculateRouteResult-class.html">CalculateRouteResult</a></span> 
+
+</dt>
+<dd>
+  Represents the result of a route calculation request.
+</dd>
+
           <dt id="ChargingActionDetails">
   <span class="name "><a href="../routing/ChargingActionDetails-class.html">ChargingActionDetails</a></span> 
 
@@ -378,6 +394,14 @@
   New base speed for a segment.
 </dd>
 
+          <dt id="Notice">
+  <span class="name "><a href="../routing/Notice-class.html">Notice</a></span> 
+
+</dt>
+<dd>
+  Explains an issue encountered in routing operations.
+</dd>
+
           <dt id="OfflineRoutingEngine">
   <span class="name "><a href="../routing/OfflineRoutingEngine-class.html">OfflineRoutingEngine</a></span> 
 
@@ -557,6 +581,14 @@ routing engines.
 </dt>
 <dd>
   The options defines how a route should be calculated.
+</dd>
+
+          <dt id="RoutingResponseError">
+  <span class="name "><a href="../routing/RoutingResponseError-class.html">RoutingResponseError</a></span> 
+
+</dt>
+<dd>
+  Represents the routing response error returned by the routing backend.
 </dd>
 
           <dt id="Section">
@@ -912,6 +944,14 @@ along with the specific type of maximum permitted weight restriction.
   Specifies how the location set by <a href="../routing/Waypoint/sideOfStreetHint.html">Waypoint.sideOfStreetHint</a> should be handled.
 </dd>
 
+          <dt id="NoticeCode">
+  <span class="name "><a href="../routing/NoticeCode.html">NoticeCode</a></span> 
+
+</dt>
+<dd>
+  Notice codes used in routing operations.
+</dd>
+
           <dt id="NoticeSeverity">
   <span class="name "><a href="../routing/NoticeSeverity.html">NoticeSeverity</a></span> 
 
@@ -1007,6 +1047,14 @@ route calculation while trying to keep the quality of the route being calculated
 </dt>
 <dd>
   Specifies possible errors that may result from the calculation of a route.
+</dd>
+
+          <dt id="RoutingResponseErrorCode">
+  <span class="name "><a href="../routing/RoutingResponseErrorCode.html">RoutingResponseErrorCode</a></span> 
+
+</dt>
+<dd>
+  Represents the error code of the routing response error.
 </dd>
 
           <dt id="SectionNoticeCode">
@@ -1176,14 +1224,28 @@ route.
 
           
   <dt id="CalculateRouteCallback" class="callable">
-    <span class="name"><a href="../routing/CalculateRouteCallback.html">CalculateRouteCallback</a></span><span class="signature">
+    <span class="name deprecated"><a class="deprecated" href="../routing/CalculateRouteCallback.html">CalculateRouteCallback</a></span><span class="signature">
       <span class="returntype parameter">= void Function<span class="signature">(<span class="parameter" id="param-routingError"><span class="type-annotation"><a href="../routing/RoutingError.html">RoutingError</a>?</span> <span class="parameter-name">routingError</span>, </span><span class="parameter" id="param-routeList"><span class="type-annotation">List<span class="signature">&lt;<wbr><span class="type-parameter"><a href="../routing/Route-class.html">Route</a></span>&gt;</span>?</span> <span class="parameter-name">routeList</span></span>)</span></span>
     </span>
     
 
   </dt>
   <dd>
-    A function which is called by the RoutingEngine after route calculation has completed.
+    A function which is called by the <code>RoutingEngine</code> after route calculation has completed.
+    
+
+  </dd>
+
+          
+  <dt id="CalculateRouteResultCallback" class="callable">
+    <span class="name"><a href="../routing/CalculateRouteResultCallback.html">CalculateRouteResultCallback</a></span><span class="signature">
+      <span class="returntype parameter">= void Function<span class="signature">(<span class="parameter" id="param-result"><span class="type-annotation"><a href="../routing/CalculateRouteResult-class.html">CalculateRouteResult</a></span> <span class="parameter-name">result</span></span>)</span></span>
+    </span>
+    
+
+  </dt>
+  <dd>
+    A function which is called by the <code>RoutingEngine</code> after route calculation has completed.
     
 
   </dd>
@@ -1270,7 +1332,7 @@ route.
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

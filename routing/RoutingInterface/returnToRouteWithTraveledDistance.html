@@ -31,7 +31,7 @@
     <li><a href="../../index.html">here_sdk</a></li>
     <li><a href="../../routing/routing-library.html">routing.dart</a></li>
     <li><a href="../../routing/RoutingInterface-class.html">RoutingInterface</a></li>
-    <li class="self-crumb">returnToRouteWithTraveledDistance abstract method</li>
+    <li class="self-crumb"><span class="deprecated">returnToRouteWithTraveledDistance</span> abstract method</li>
   </ol>
   <div class="self-name">returnToRouteWithTraveledDistance</div>
   <form class="search navbar-right" role="search">
@@ -62,13 +62,18 @@
 
     <section class="multi-line-signature">
       
+  <div>
+    <ol class="annotation-list">
+        <li>@Deprecated(&quot;Will be removed in v4.31.0. Use `returnToRouteWithTraveledDistanceResult` instead.&quot;)</li>
+    </ol>
+  </div>
 
 <span class="returntype"><a href="../../core.threading/TaskHandle-class.html">TaskHandle</a></span>
-<span class="name ">returnToRouteWithTraveledDistance</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="returnToRouteWithTraveledDistance-param-route"><span class="type-annotation"><a href="../../routing/Route-class.html">Route</a></span> <span class="parameter-name">route</span>, </span></li>
+<span class="name deprecated">returnToRouteWithTraveledDistance</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="returnToRouteWithTraveledDistance-param-route"><span class="type-annotation"><a href="../../routing/Route-class.html">Route</a></span> <span class="parameter-name">route</span>, </span></li>
 <li><span class="parameter" id="returnToRouteWithTraveledDistance-param-startingPoint"><span class="type-annotation"><a href="../../routing/Waypoint-class.html">Waypoint</a></span> <span class="parameter-name">startingPoint</span>, </span></li>
 <li><span class="parameter" id="returnToRouteWithTraveledDistance-param-lastTraveledSectionIndex"><span class="type-annotation">int</span> <span class="parameter-name">lastTraveledSectionIndex</span>, </span></li>
 <li><span class="parameter" id="returnToRouteWithTraveledDistance-param-traveledDistanceOnLastSectionInMeters"><span class="type-annotation">int</span> <span class="parameter-name">traveledDistanceOnLastSectionInMeters</span>, </span></li>
-<li><span class="parameter" id="returnToRouteWithTraveledDistance-param-callback"><span class="type-annotation"><a href="../../routing/CalculateRouteCallback.html">CalculateRouteCallback</a></span> <span class="parameter-name">callback</span>, </span></li>
+<li><span class="parameter" id="returnToRouteWithTraveledDistance-param-callback"><span class="type-annotation"><a class="deprecated" href="../../routing/CalculateRouteCallback.html">CalculateRouteCallback</a></span> <span class="parameter-name">callback</span>, </span></li>
 </ol>)
 
       
@@ -123,7 +128,7 @@ error is generated.</p>
 <p><code>traveledDistanceOnLastSectionInMeters</code> Offset in meter to the last visited position on the route section defined by the last traveled section index.</p>
 </li>
 <li>
-<p><code>callback</code> Callback object that will be invoked after route calculation.
+<p><code>callback</code> Object that will be invoked after route calculation.
 It is always invoked on the main thread.</p>
 </li>
 </ul>
@@ -134,7 +139,9 @@ It is always invoked on the main thread.</p>
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">TaskHandle returnToRouteWithTraveledDistance(Route route, Waypoint startingPoint, int lastTraveledSectionIndex, int traveledDistanceOnLastSectionInMeters, CalculateRouteCallback callback);</code></pre>
+  <pre class="language-dart"><code class="language-dart">@Deprecated(&quot;Will be removed in v4.31.0. Use `returnToRouteWithTraveledDistanceResult` instead.&quot;)
+
+TaskHandle returnToRouteWithTraveledDistance(Route route, Waypoint startingPoint, int lastTraveledSectionIndex, int traveledDistanceOnLastSectionInMeters, CalculateRouteCallback callback);</code></pre>
 </section>
 
 
@@ -152,7 +159,7 @@ It is always invoked on the main thread.</p>
     <li><a href="../../index.html">here_sdk</a></li>
     <li><a href="../../routing/routing-library.html">routing</a></li>
     <li><a href="../../routing/RoutingInterface-class.html">RoutingInterface</a></li>
-    <li class="self-crumb">returnToRouteWithTraveledDistance abstract method</li>
+    <li class="self-crumb"><span class="deprecated">returnToRouteWithTraveledDistance</span> abstract method</li>
 </ol>
 
 
@@ -168,7 +175,7 @@ It is always invoked on the main thread.</p>
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

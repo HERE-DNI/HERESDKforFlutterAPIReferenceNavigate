@@ -69,14 +69,11 @@
       </section>
       
 <section class="desc markdown">
-  <p>A factor to scale the speed.
-Useful to speed up (or down) the simulation.
-By default, the speed factor is 1.0, which is equal to the speed that one normally drives along
-each route segment without taking into account any traffic-related constraints.
-The default speed may vary based on the road geometry, road condition and other statistical
-data.
-Values above 1.0 will increase the speed, values below 1.0 will reduce the speed.
-For example, a value of 2.0 will double the speed.</p>
+  <p>Scales playback speed. Defaults to 1.0; 2.0 doubles the speed and 0.5 halves it.
+For routes, 1.0 uses each span's base speed without accounting for traffic. Base speeds
+depend on road geometry, road conditions, and statistical data.
+Must be finite and greater than 0; otherwise, <a href="../../navigation/LocationSimulator-class.html">LocationSimulator</a> instantiation fails.
+To change this value during playback, call <a href="../../navigation/LocationSimulator/setOptions.html">LocationSimulator.setOptions</a>.</p>
 </section>
 
       
@@ -116,7 +113,7 @@ For example, a value of 2.0 will double the speed.</p>
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

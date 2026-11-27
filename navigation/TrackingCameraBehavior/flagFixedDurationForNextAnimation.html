@@ -71,10 +71,9 @@
     </section>
     
 <section class="desc markdown">
-  <p>Enables fixed-duration animation mode for the next property change.</p>
-<p>When called, the next setter call (e.g., tilt_in_degrees or bearing_in_degrees)
-will animate using a fast fixed-duration animation instead of the default
-speed-based animation. The flag is automatically reset after the next setter is called.</p>
+  <p>Animates the next property changes, such as tilt, bearing or zoom, over a fixed duration
+instead of their default speed-based animation.</p>
+<p>Ignored during recenter.</p>
 </section>
 
 
@@ -115,7 +114,7 @@ speed-based animation. The flag is automatically reset after the next setter is 
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

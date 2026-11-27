@@ -85,6 +85,8 @@ the feature is considered as requested to be enabled. If the same feature is pre
 times in the enabled list with different modes, then the feature is considered as requested
 to be enabled, but with an unspecified mode (any of the many specified in the enabled list).</p>
 <p>Any previous map scene config will be replaced. The callback is called on the main thread.</p>
+<p>When multiple asynchronous <a href="../../mapview/MapScene/loadScene.html">MapScene.loadScene</a> requests get to be executed in the same frame, only the
+newest one will be applied and the others will get cancelled (completed with <a href="../../mapview/MapError.html">MapError.operationCancelled</a>).</p>
 <p><strong>Note:</strong> This is a <strong>beta</strong> release of this feature and may contain bugs or exhibit unexpected behaviour. Related APIs are subject to change without a deprecation process.</p>
 <ul>
 <li>
@@ -134,7 +136,7 @@ to be enabled, but with an unspecified mode (any of the many specified in the en
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

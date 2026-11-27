@@ -69,9 +69,18 @@
       </section>
       
 <section class="desc markdown">
-  <p>Desired interval for position updates in milliseconds. This interval
-is not guaranteed.
-Default interval is 30 seconds.</p>
+  <p>Requested interval between position updates, in milliseconds.
+This value is treated as a request to the underlying positioning system.</p>
+<p>The actual interval between updates may vary
+depending on the platform, device, operating system, and positioning
+conditions.
+It is not guaranteed to match the configured value.</p>
+<p>Minimum value: 100 ms.
+No SDK-defined maximum value.</p>
+<p>The SDK ensures that <a href="../../location/NotificationOptions/desiredIntervalMilliseconds.html">NotificationOptions.desiredIntervalMilliseconds</a>
+is greater than or equal to
+<a href="../../location/NotificationOptions/smallestIntervalMilliseconds.html">NotificationOptions.smallestIntervalMilliseconds</a>.</p>
+<p>Default value: 30 seconds.</p>
 </section>
 
       
@@ -111,7 +120,7 @@ Default interval is 30 seconds.</p>
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

@@ -76,7 +76,7 @@
           <span class="name"><a href="../warner/WarningOptions/WarningOptions.html">WarningOptions</a></span><span class="signature">(<span class="parameter" id="-param-safetyCameraWarningOptions"><span class="type-annotation"><a href="../navigation/SafetyCameraWarningOptions-class.html">SafetyCameraWarningOptions</a></span> <span class="parameter-name">safetyCameraWarningOptions</span>, </span><span class="parameter" id="-param-truckRestrictionsWarningOptions"><span class="type-annotation"><a href="../navigation/TruckRestrictionsWarningOptions-class.html">TruckRestrictionsWarningOptions</a></span> <span class="parameter-name">truckRestrictionsWarningOptions</span>, </span><span class="parameter" id="-param-roadSignWarningOptions"><span class="type-annotation"><a href="../navigation/RoadSignWarningOptions-class.html">RoadSignWarningOptions</a></span> <span class="parameter-name">roadSignWarningOptions</span>, </span><span class="parameter" id="-param-realisticViewWarningOptions"><span class="type-annotation"><a href="../navigation/RealisticViewWarningOptions-class.html">RealisticViewWarningOptions</a></span> <span class="parameter-name">realisticViewWarningOptions</span>, </span><span class="parameter" id="-param-schoolZoneWarningOptions"><span class="type-annotation"><a href="../navigation/SchoolZoneWarningOptions-class.html">SchoolZoneWarningOptions</a></span> <span class="parameter-name">schoolZoneWarningOptions</span>, </span><span class="parameter" id="-param-borderCrossingWarningOptions"><span class="type-annotation"><a href="../navigation/BorderCrossingWarningOptions-class.html">BorderCrossingWarningOptions</a></span> <span class="parameter-name">borderCrossingWarningOptions</span>, </span><span class="parameter" id="-param-trafficMergeWarningOptions"><span class="type-annotation"><a href="../navigation/TrafficMergeWarningOptions-class.html">TrafficMergeWarningOptions</a></span> <span class="parameter-name">trafficMergeWarningOptions</span>, </span><span class="parameter" id="-param-laneDecreaseWarningOptions"><span class="type-annotation"><a href="../warner/LaneDecreaseWarningOptions-class.html">LaneDecreaseWarningOptions</a></span> <span class="parameter-name">laneDecreaseWarningOptions</span></span>)</span>
         </dt>
         <dd>
-          Creates a new instance.
+          
         </dd>
     </dl>
   </section>
@@ -133,6 +133,20 @@ Set the options for filtering the lane decrease notifications.
   Realistic view warning options.
 Set the options for filtering the realistic view notifications and
 setting the realistic view notification distances based on the road type.
+  <div class="features"><span class="feature">getter/setter pair</span></div>
+
+</dd>
+
+        <dt id="reportAllDetectedWarnings" class="property">
+  <span class="name"><a href="../warner/WarningOptions/reportAllDetectedWarnings.html">reportAllDetectedWarnings</a></span>
+  <span class="signature">&#8596; Map<span class="signature">&lt;<wbr><span class="type-parameter"><a href="../navigation/WarningType.html">WarningType</a></span>, <span class="type-parameter">bool</span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Determines per <a href="../navigation/WarningType.html">WarningType</a> whether all warnings within the notification distance are reported.
+When disabled or not set, the next warning of that type is reported only after the previous one has been passed.
+By default only one warning per type is reported at a time.
   <div class="features"><span class="feature">getter/setter pair</span></div>
 
 </dd>
@@ -303,7 +317,7 @@ Set the options for filtering the traffic merge notifications.
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

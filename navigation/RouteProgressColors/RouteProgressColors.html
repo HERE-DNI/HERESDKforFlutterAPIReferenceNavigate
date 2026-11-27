@@ -70,13 +70,23 @@
     </section>
 
     
+<section class="desc markdown">
+  <p>Creates a new instance. <a href="../../navigation/RouteProgressColors/offRoad.html">RouteProgressColors.offRoad</a> is set to its default value
+and <a href="../../navigation/RouteProgressColors/relativeSectionStyles.html">RouteProgressColors.relativeSectionStyles</a> is set to <code>null</code>.</p>
+<ul>
+<li><code>ahead</code> Color of the route part that lies ahead of the current location.</li>
+<li><code>behind</code> Color of the route part that lies behind of the current location.</li>
+<li><code>outlineAhead</code> Outline color of the route part that lies ahead of the current location.</li>
+<li><code>outlineBehind</code> Outline color of the route part that lies behind of the current location.</li>
+</ul>
+</section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">RouteProgressColors(ui.Color ahead, ui.Color behind, ui.Color outlineAhead, ui.Color outlineBehind)
-  : ahead = ahead, behind = behind, offRoad = NamedColor.white, outlineAhead = outlineAhead, outlineBehind = outlineBehind;</code></pre>
+  <pre class="language-dart"><code class="language-dart">RouteProgressColors(this.ahead, this.behind, this.outlineAhead, this.outlineBehind)
+    : offRoad = NamedColor.white, relativeSectionStyles = null;</code></pre>
 </section>
 
 
@@ -110,7 +120,7 @@
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

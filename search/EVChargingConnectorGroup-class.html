@@ -166,6 +166,22 @@ Connectors without max power are not grouped.
 
 </dd>
 
+        <dt id="reliability" class="property">
+  <span class="name"><a href="../search/EVChargingConnectorGroup/reliability.html">reliability</a></span>
+  <span class="signature">&#8596; <a href="../search/EVReliability-class.html">EVReliability</a>?</span>
+  
+
+</dt>
+<dd>
+  Reliability information for connector group.
+This property is set only when data is available and when
+<code>EVSearchOptions.additional_features</code> include either <code>EVChargingLocationFeature.EVSES</code>
+or <code>EVChargingLocationFeature.CONNECTOR_GROUPS</code>, otherwise <code>null</code>.
+<strong>Note:</strong> Only participants of the closed-alpha group can get access from HERE to use this feature.
+  <div class="features"><span class="feature">getter/setter pair</span></div>
+
+</dd>
+
         <dt id="runtimeType" class="property inherited">
   <span class="name"><a href="../search/EVChargingConnectorGroup/runtimeType.html">runtimeType</a></span>
   <span class="signature">&#8594; Type</span>
@@ -283,7 +299,7 @@ Available only if <code>EVChargingLocationFeature.TARIFFS</code> is included in
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

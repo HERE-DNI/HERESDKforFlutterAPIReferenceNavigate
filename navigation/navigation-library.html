@@ -125,6 +125,14 @@ should be implemented in order to receive border crossing warnings for country a
 camera behaviors.
 </dd>
 
+          <dt id="CameraBehaviorConfigurator">
+  <span class="name "><a href="../navigation/CameraBehaviorConfigurator-class.html">CameraBehaviorConfigurator</a></span> 
+
+</dt>
+<dd>
+  Entry point that provides recommended JSON configurations for camera behaviors.
+</dd>
+
           <dt id="CameraHdTransition">
   <span class="name "><a href="../navigation/CameraHdTransition-class.html">CameraHdTransition</a></span> 
 
@@ -371,7 +379,8 @@ access a lane.
 
 </dt>
 <dd>
-  Use the <code>LocationSimulator</code> to generate locations along a route or a GPX document.
+  Generates location updates along a <a href="../routing/Route-class.html">Route</a> or <a href="../navigation/GPXTrack-class.html">GPXTrack</a> for the registered
+<a href="../core/LocationListener-class.html">LocationListener</a>.
 </dd>
 
           <dt id="LocationSimulatorOptions">
@@ -379,7 +388,7 @@ access a lane.
 
 </dt>
 <dd>
-  Options to specify how the location simulator will behave.
+  Configures <a href="../navigation/LocationSimulator-class.html">LocationSimulator</a> playback.
 </dd>
 
           <dt id="LowSpeedZoneWarning">
@@ -710,6 +719,14 @@ about route deviations from <a href="../navigation/Navigator-class.html">Navigat
 about the route progress from <a href="../navigation/Navigator-class.html">Navigator</a>.
 </dd>
 
+          <dt id="RouteSectionStyle">
+  <span class="name "><a href="../navigation/RouteSectionStyle-class.html">RouteSectionStyle</a></span> 
+
+</dt>
+<dd>
+  Colors used to render a route's <a href="../routing/Section-class.html">Section</a>.
+</dd>
+
           <dt id="SafetyCameraWarning">
   <span class="name "><a href="../navigation/SafetyCameraWarning-class.html">SafetyCameraWarning</a></span> 
 
@@ -912,6 +929,14 @@ toward their target values.
 </dt>
 <dd>
   Configuration for mapping functional road classes to zoom values.
+</dd>
+
+          <dt id="TrackingCameraBehaviorLookAheadOptions">
+  <span class="name "><a href="../navigation/TrackingCameraBehaviorLookAheadOptions-class.html">TrackingCameraBehaviorLookAheadOptions</a></span> 
+
+</dt>
+<dd>
+  Defines how the look-ahead point is computed.
 </dd>
 
           <dt id="TrackingCameraBehaviorManeuverModeConfiguration">
@@ -1142,6 +1167,14 @@ the route and the maneuver arrow visualization.
 </dt>
 <dd>
   Type of a border crossing given in a <a href="../navigation/BorderCrossingWarning-class.html">BorderCrossingWarning</a>.
+</dd>
+
+          <dt id="CameraBehaviorConfiguratorScreenOrientation">
+  <span class="name "><a href="../navigation/CameraBehaviorConfiguratorScreenOrientation.html">CameraBehaviorConfiguratorScreenOrientation</a></span> 
+
+</dt>
+<dd>
+  Orientation of the view that a configuration is optimized for.
 </dd>
 
           <dt id="CameraTransitionMode">
@@ -1457,7 +1490,7 @@ via options specific for each warner.
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

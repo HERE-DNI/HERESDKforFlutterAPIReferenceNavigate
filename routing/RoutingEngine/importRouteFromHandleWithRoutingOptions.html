@@ -71,7 +71,7 @@
 <span class="returntype"><a href="../../core.threading/TaskHandle-class.html">TaskHandle</a></span>
 <span class="name deprecated">importRouteFromHandleWithRoutingOptions</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="importRouteFromHandleWithRoutingOptions-param-routeHandle"><span class="type-annotation"><a href="../../routing/RouteHandle-class.html">RouteHandle</a></span> <span class="parameter-name">routeHandle</span>, </span></li>
 <li><span class="parameter" id="importRouteFromHandleWithRoutingOptions-param-options"><span class="type-annotation"><a href="../../routing/RoutingOptions-class.html">RoutingOptions</a></span> <span class="parameter-name">options</span>, </span></li>
-<li><span class="parameter" id="importRouteFromHandleWithRoutingOptions-param-callback"><span class="type-annotation"><a href="../../routing/CalculateRouteCallback.html">CalculateRouteCallback</a></span> <span class="parameter-name">callback</span></span></li>
+<li><span class="parameter" id="importRouteFromHandleWithRoutingOptions-param-callback"><span class="type-annotation"><a class="deprecated" href="../../routing/CalculateRouteCallback.html">CalculateRouteCallback</a></span> <span class="parameter-name">callback</span></span></li>
 </ol>)
 
       
@@ -92,7 +92,7 @@ Therefore, the route handle is not meant to be persisted for a longer time.</p>
 <p><code>options</code> The options define the vehicle and route options to calculate the route.</p>
 </li>
 <li>
-<p><code>callback</code> Callback object that will be invoked after refreshing the route.
+<p><code>callback</code> Object that will be invoked after refreshing the route.
 It is always invoked on the main thread.</p>
 </li>
 </ul>
@@ -139,7 +139,7 @@ TaskHandle importRouteFromHandleWithRoutingOptions(RouteHandle routeHandle, Rout
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

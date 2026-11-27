@@ -69,8 +69,10 @@
       </section>
       
 <section class="desc markdown">
-  <p>When enabled, the default speed from <a href="../../navigation/GPXOptions-class.html">GPXOptions</a> is used for GPX track
-points that do not contain a speed value. When disabled, the speed remains unset (null).</p>
+  <p>Fills missing <a href="../../core/Location/speedInMetersPerSecond.html">Location.speedInMetersPerSecond</a> values during GPX playback
+with the track's default speed, configured via <a href="../../navigation/GPXOptions/speedInMetersPerSecond.html">GPXOptions.speedInMetersPerSecond</a>.
+Defaults to false, leaving missing speeds unset (<code>null</code>). Existing speeds
+are unchanged. This option affects reported speed only, not playback timing.</p>
 </section>
 
       
@@ -110,7 +112,7 @@ points that do not contain a speed value. When disabled, the speed remains unset
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   

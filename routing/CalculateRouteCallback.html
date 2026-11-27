@@ -30,7 +30,7 @@
   <ol class="breadcrumbs gt-separated dark hidden-xs">
     <li><a href="../index.html">here_sdk</a></li>
     <li><a href="../routing/routing-library.html">routing.dart</a></li>
-    <li class="self-crumb">CalculateRouteCallback typedef</li>
+    <li class="self-crumb"><span class="deprecated">CalculateRouteCallback</span> typedef</li>
   </ol>
   <div class="self-name">CalculateRouteCallback</div>
   <form class="search navbar-right" role="search">
@@ -61,14 +61,19 @@
 </h1></div>
 
     <section class="multi-line-signature">
-        <span class="name ">CalculateRouteCallback</span> =
+        
+    <div>
+      <ol class="annotation-list">
+      <li>@Deprecated(&quot;Will be removed in v4.31.0. Use `CalculateRouteResultCallback` instead.&quot;)</li>
+    </ol>
+    </div><span class="name deprecated">CalculateRouteCallback</span> =
      <span class="returntype">void Function<span class="signature">(<span class="parameter" id="param-routingError"><span class="type-annotation"><a href="../routing/RoutingError.html">RoutingError</a>?</span> <span class="parameter-name">routingError</span>, </span><span class="parameter" id="param-routeList"><span class="type-annotation">List<span class="signature">&lt;<wbr><span class="type-parameter"><a href="../routing/Route-class.html">Route</a></span>&gt;</span>?</span> <span class="parameter-name">routeList</span></span>)</span></span>
 
     </section>
 
     
 <section class="desc markdown">
-  <p>A function which is called by the RoutingEngine after route calculation has completed.</p>
+  <p>A function which is called by the <code>RoutingEngine</code> after route calculation has completed.</p>
 <p>It is always called on the main thread.
 The first argument is the error in case of a failure. It is <code>null</code> for an operation that succeeds.
 The second argument is the calculated routes. It is <code>null</code> in case of an error.</p>
@@ -85,7 +90,8 @@ The second argument is the calculated routes. It is <code>null</code> in case of
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">typedef CalculateRouteCallback = void Function(RoutingError? routingError, List&lt;Route&gt;? routeList);</code></pre>
+  <pre class="language-dart"><code class="language-dart">@Deprecated(&quot;Will be removed in v4.31.0. Use `CalculateRouteResultCallback` instead.&quot;)
+typedef CalculateRouteCallback = void Function(RoutingError? routingError, List&lt;Route&gt;? routeList);</code></pre>
 </section>
 
 
@@ -102,7 +108,7 @@ The second argument is the calculated routes. It is <code>null</code> in case of
 <ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
     <li><a href="../index.html">here_sdk</a></li>
     <li><a href="../routing/routing-library.html">routing</a></li>
-    <li class="self-crumb">CalculateRouteCallback typedef</li>
+    <li class="self-crumb"><span class="deprecated">CalculateRouteCallback</span> typedef</li>
 </ol>
 
 
@@ -118,7 +124,7 @@ The second argument is the calculated routes. It is <code>null</code> in case of
 <footer>
   <span class="no-break">
     here_sdk
-      4.28.1
+      4.28.2
   </span>
 
   
